@@ -1,5 +1,5 @@
 require("dotenv").config();
-const { Client, GatewayIntentBits, SlashCommandBuilder, MessageFlags } = require("discord.js");
+const { Client, GatewayIntentBits, MessageFlags } = require("discord.js");
 
 const token = process.env.DISCORD_BOT_TOKEN;
 const ownerId = process.env.BOT_OWNER_ID;
@@ -34,10 +34,8 @@ async function sendRespectingSlowmode(channel, content) {
     const lastSent = lastSentAt.get(channel.id) || 0;
     const waitMs = Math.max(0, lastSent + slowmodeMs - Date.now());
 
-    // Discord interactions expire after 15 minutes; don't leave a command hanging.
     if (waitMs > 14 * 60 * 1000) {
-      const seconds = Math.ceil(waitMs / 1000);
-      throw new Error(`This bot's slowmode queue needs about ${seconds}s. Try again later.`);
+      throw new Error(`This bot's slowmode queue needs about ${Math.ceil(waitMs / 1000)}s. Try again later.`);
     }
 
     if (waitMs > 0) await sleep(waitMs);
@@ -81,7 +79,7 @@ client.on("interactionCreate", async (interaction) => {
       const channel = await getTextChannel(channelId);
       const seconds = Number(channel.rateLimitPerUser || 0);
       await interaction.editReply(
-        `Channel: <#${channel.id}>\\nSlowmode: **${seconds} second(s)**\\nThe sender will space its own messages by this interval.`
+        `Channel: <#${channel.id}>\nSlowmode: **${seconds} second(s)**\nThe sender spaces its own messages by this interval.`
       );
     } catch (error) {
       await interaction.editReply(`Couldn't check slowmode: ${error.message}`);
@@ -113,7 +111,7 @@ client.on("interactionCreate", async (interaction) => {
       const slowmode = Number(channel.rateLimitPerUser || 0);
       const sent = await sendRespectingSlowmode(channel, content);
       await interaction.editReply(
-        `Sent successfully as **${client.user.tag}** to <#${channel.id}>.\\nChannel slowmode: **${slowmode}s**.\\nMessage ID: \`${sent.id}\``
+        `Sent successfully as **${client.user.tag}** to <#${channel.id}>.\nChannel slowmode: **${slowmode}s**.\nMessage ID: \`${sent.id}\``
       );
     } catch (error) {
       await interaction.editReply(`Message not sent: ${error.message}`);
