@@ -1,0 +1,17 @@
+{
+  "name": "discord-slowmode-message-bot",
+  "version": "1.0.0",
+  "description": "Owner-only Discord bot with slowmode-aware custom channel messages.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "discord.js": "^14.21.0",
+    "dotenv": "^16.4.7"
+  }
+}
